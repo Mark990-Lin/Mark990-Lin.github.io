@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 张三</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, 'Microsoft Yahei', sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f4f7f6;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: color 0.3s ease, transform 0.3s ease; /* 新增：颜色和位移过渡 */
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px); /* 新增：鼠标悬停时向上移动2px */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: #fff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            
+            /* 新增：滚动触发动画初始状态 */
+            opacity: 0; 
+            transform: translateY(30px); /* 初始向下偏移30px */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* 过渡时间和效果 */
+        }
+
+        /* 新增：滚动触发动画显示状态 */
+        section.visible {
+            opacity: 1;
+            transform: translateY(0); /* 恢复原位 */
+        }
+
+        h1, h2 {
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            background: #fff;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        header .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease; /* 新增：颜色过渡 */
+        }
+
+        header .contact-info a:hover {
+            text-decoration: underline;
+            color: #2980b9; /* 悬停时颜色加深 */
+        }
+
+        /* 经历时间轴样式 */
+        .experience-item {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--border-color);
+            position: relative;
+            transition: border-color 0.3s ease; /* 新增：边框颜色过渡 */
+        }
+
+        .experience-item:hover {
+            border-left-color: var(--primary-color); /* 悬停时左边框变色 */
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--border-color);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            transition: background 0.3s ease, transform 0.3s ease; /* 新增：背景色和放大过渡 */
+        }
+
+        .experience-item:hover::before {
+            background: var(--primary-color);
+            transform: scale(1.2); /* 悬停时圆点放大1.2倍 */
+        }
+
+        .experience-item h3 {
+            margin-bottom: 0.2rem;
+        }
+
+        .experience-item .date {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* 技能标签样式 */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .skills-list li {
+            background-color: var(--light-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /* 新增：过渡 */
+            cursor: default;
+        }
+
+        .skills-list li:hover {
+            transform: translateY(-5px); /* 悬停向上浮动 */
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* 悬停增加阴影 */
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul li a {
+                padding: 0.8rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <ul>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#experience">工作经历</a></li>
+            <li><a href="#projects">项目经验</a></li>
+            <li><a href="#skills">技能清单</a></li>
+        </ul>
+    </nav>
+
+    <!-- 头部信息 -->
+    <header>
+        <h1>张三</h1>
+        <p class="subtitle">高级前端开发工程师</p>
+        <div class="contact-info">
+            <a href="mailto:zhangsan@example.com">zhangsan@example.com</a> | 
+            <a href="tel:13800138000">138-0013-8000</a> | 
+            <a href="https://github.com/zhangsan" target="_blank">GitHub</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 关于我 -->
+        <section id="about">
+            <h2>关于我</h2>
+            <p>
+                拥有5年以上的前端开发经验，专注于构建高性能、可扩展的Web应用程序。熟练掌握现代前端框架，对用户体验和页面细节有极高的要求。具备良好的团队沟通能力和独立解决问题的能力。
+            </p>
+        </section>
+
+        <!-- 工作经历 -->
+        <section id="experience">
+            <h2>工作经历</h2>
+            
+            <div class="experience-item">
+                <h3>高级前端工程师 - 某科技公司</h3>
+                <span class="date">2021.06 - 至今</span>
+                <ul>
+                    <li>负责公司核心SaaS平台的前端架构设计与开发。</li>
+                    <li>引入微前端架构，提升了团队开发效率30%。</li>
+                    <li>优化页面加载性能，将首屏加载时间从3秒降低至1秒以内。</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>前端开发工程师 - 某互联网公司</h3>
+                <span class="date">2018.07 - 2021.05</span>
+                <ul>
+                    <li>参与电商平台多个核心模块的开发与维护。</li>
+                    <li>封装公共组件库，被多个业务线复用，减少了重复代码。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 项目经验 -->
+        <section id="projects">
+            <h2>项目经验</h2>
+            
+            <div class="experience-item">
+                <h3>企业级数据可视化大屏</h3>
+                <span class="date">2022.03 - 2022.09</span>
+                <p>使用 Vue3 和 ECharts 开发的实时数据监控大屏。通过 WebSocket 实现数据实时更新，并针对大数据量渲染进行了性能优化。</p>
+            </div>
+        </section>
+
+        <!-- 技能清单 -->
+        <section id="skills">
+            <h2>技能清单</h2>
+            <ul class="skills-list">
+                <li>HTML5 / CSS3</li>
+                <li>JavaScript (ES6+)</li>
+                <li>TypeScript</li>
+                <li>Vue.js / Vuex / Pinia</li>
+                <li>React.js / Redux</li>
+                <li>Webpack / Vite</li>
+                <li>Node.js</li>
+                <li>Git / CI/CD</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 张三. 保留所有权利.</p>
+    </footer>
+
+    <script>
+        // 1. 平滑滚动效果
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 2. 滚动触发淡入动画
+        const observerOptions = {
+            threshold: 0.15 // 当元素的 15% 进入视口时触发
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible'); // 添加 visible 类触发 CSS 动画
+                }
+            });
+        }, observerOptions);
+
+        // 监听所有的 section 元素
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
